@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartilha Digital — Tecnologias de Acessibilidade no IFAM Maués (2026)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Ir diretamente para o conteúdo principal</a>
+
+  <!-- Barra de Acessibilidade -->
+  <header class="barra-acessibilidade" role="region" aria-label="Ferramentas de acessibilidade">
+    <div class="container barra-flex">
+      <span class="badge-ifam">IFAM • Campus Maués • Terra do Guaraná (2024–2026)</span>
+      <div class="controles-a11y">
+        <button type="button" id="btn-diminuir" aria-label="Diminuir tamanho da letra">A-</button>
+        <button type="button" id="btn-resetar" aria-label="Tamanho padrão da letra">A</button>
+        <button type="button" id="btn-aumentar" aria-label="Aumentar tamanho da letra">A+</button>
+        <button type="button" id="btn-contraste" aria-pressed="false">Alto Contraste</button>
+        <button type="button" id="btn-ler" aria-pressed="false">🔊 Ouvir Cartilha</button>
+        <button type="button" id="btn-parar-tudo" aria-label="Parar leitura da cartilha" disabled>⏹️ Parar</button>
+        <button type="button" id="btn-pdf" class="btn-destaque">📄 Salvar em PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Capa / Apresentação -->
+  <section class="capa">
+    <div class="container">
+      <span class="selo-guarana">🌿 Maués — Terra do Guaraná • Alto Amazonas</span>
+      <p class="subtitulo-institucional">Projeto de Conclusão de Curso Técnico (PCCT) • Informática</p>
+      <h1>Tecnologias de Acessibilidade para o Ensino-Aprendizagem no IFAM-Maués</h1>
+      <p class="lead">
+        Guia digital de apoio para docentes e servidores sobre práticas inclusivas, fundamentos legais,
+        tecnologias assistivas e articulação institucional no contexto amazônico de Maués (2024–2026).
+      </p>
+    </div>
+  </section>
+
+  <!-- Navegação Rápida -->
+  <nav class="menu-secoes" aria-label="Sumário da cartilha">
+    <div class="container">
+      <ul>
+        <li><a href="#introducao">1. Introdução</a></li>
+        <li><a href="#legislacao">2. Legislação e Normas</a></li>
+        <li><a href="#tecnologia">3. Importância da Tecnologia</a></li>
+        <li><a href="#capne-trabalho">4. CAPNE e Trabalho</a></li>
+        <li><a href="#checklist">5. Checklist Prático</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main id="conteudo-principal" class="container">
+
+    <article id="introducao" class="cartao-secao secao-audivel">
+      <div class="cabecalho-secao">
+        <h2>1. Introdução e Contexto Amazônico (2024–2026)</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir seção</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da seção" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <p>
+        Promover a acessibilidade no processo de ensino-aprendizagem no <strong>IFAM Campus Maués</strong> exige
+        compreender as especificidades da realidade amazônica — como desafios de conectividade, disponibilidade de
+        equipamentos e diversidade de perfis dos estudantes e servidores.
+      </p>
+      <p>
+        Com base na análise qualitativa e no estudo de caso desenvolvidos no recorte de <strong>2024 a 2026</strong>,
+        esta cartilha reúne orientações práticas para apoiar docentes e técnicos-administrativos na redução de
+        barreiras pedagógicas, digitais e comunicacionais no dia a dia do campus.
+      </p>
+    </article>
+
+    <article id="legislacao" class="cartao-secao secao-audivel">
+      <div class="cabecalho-secao">
+        <h2>2. Fundamentação: Legislação e Normas de Acessibilidade</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir seção</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da seção" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <p>
+        A garantia de condições equitativas de ensino e trabalho não é apenas uma boa prática pedagógica, mas um
+        direito respaldado por marcos legais e normas técnicas:
+      </p>
+      <ul>
+        <li>
+          <strong>Lei Brasileira de Inclusão (LBI — Lei nº 13.146/2015):</strong> assegura o direito à educação
+          inclusiva em todos os níveis, com oferta de tecnologias assistivas e adaptações razoáveis.
+        </li>
+        <li>
+          <strong>Estatuto da Criança e do Adolescente (ECA — Lei nº 8.069/1990):</strong> garante atendimento
+          educacional especializado e proteção integral aos estudantes do ensino técnico integrado.
+        </li>
+        <li>
+          <strong>Normas Técnicas de Acessibilidade (ABNT NBR 9050 e diretrizes eMAG):</strong> estabelecem padrões
+          para espaços físicos, conteúdos digitais, documentos eletrônicos e sistemas institucionais.
+        </li>
+      </ul>
+    </article>
+
+    <article id="tecnologia" class="cartao-secao secao-audivel">
+      <div class="cabecalho-secao">
+        <h2>3. A Importância da Tecnologia para a Acessibilidade</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir seção</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da seção" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <p>
+        Quando bem aplicadas, as <strong>tecnologias assistivas e digitais</strong> ampliam a autonomia dos
+        estudantes e facilitam a mediação docente em sala de aula e nos ambientes virtuais:
+      </p>
+      <div class="grade-cards">
+        <div class="mini-card">
+          <h3>Leitura e Áudio</h3>
+          <p>Leitores de tela (NVDA, TalkBack) e sintetizadores de voz para textos e PDFs pesquisáveis.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Recursos Visuais</h3>
+          <p>Ampliação de tela, alto contraste, fontes sem serifa e descrição textual de imagens e gráficos.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Comunicação e Libras</h3>
+          <p>Legendagem em vídeos didáticos, tradutores digitais de Libras e materiais visuais estruturados.</p>
+        </div>
+      </div>
+    </article>
+
+    <article id="capne-trabalho" class="cartao-secao secao-audivel">
+      <div class="cabecalho-secao">
+        <h2>4. O Papel do CAPNE e a Acessibilidade no Trabalho</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir seção</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da seção" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <p>
+        A efetivação da acessibilidade depende de uma rede colaborativa dentro do campus. O
+        <strong>CAPNE</strong> (Coordenação/Núcleo de Atendimento às Pessoas com Necessidades Específicas) atua como
+        ponte entre estudantes, docentes, famílias e setores administrativos na orientação de adaptações
+        curriculares e recursos de apoio.
+      </p>
+      <div class="destaque-info">
+        <strong>Acessibilidade no ambiente de trabalho:</strong> adaptar documentos, reuniões, sistemas internos e
+        rotinas administrativas também beneficia docentes e servidores com deficiência ou mobilidade reduzida,
+        fortalecendo uma cultura institucional inclusiva.
+      </div>
+    </article>
+
+    <article id="checklist" class="cartao-secao secao-audivel">
+      <div class="cabecalho-secao">
+        <h2>5. Checklist Rápido para Docentes e Servidores</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir seção</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da seção" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <p>Marque os itens que você já aplica ou pretende adotar nas suas atividades em 2026:</p>
+      <ul class="lista-checklist">
+        <li><label><input type="checkbox"> Utilizo fontes legíveis (sem serifa) e bom contraste em slides e documentos.</label></li>
+        <li><label><input type="checkbox"> Salvo arquivos PDF com texto selecionável (evitando apenas imagens escaneadas).</label></li>
+        <li><label><input type="checkbox"> Incluo descrições curtas em imagens, tabelas ou gráficos importantes.</label></li>
+        <li><label><input type="checkbox"> Priorizo vídeos com legendas ou disponibilizo roteiro/resumo escrito da aula.</label></li>
+        <li><label><input type="checkbox"> Articulo demandas específicas de estudantes junto ao CAPNE e à equipe pedagógica.</label></li>
+      </ul>
+      <p id="status-checklist" class="status-progresso" aria-live="polite">0 de 5 práticas marcadas.</p>
+    </article>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>IFAM — Instituto Federal de Educação, Ciência e Tecnologia do Amazonas • Campus Maués (2026)</p>
+      <p>Material elaborado no âmbito do PCCT — Curso Técnico em Informática.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

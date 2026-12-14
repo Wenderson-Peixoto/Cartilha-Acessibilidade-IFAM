@@ -864,3 +864,33 @@ body.alto-contraste .rodape {
     border-top-color: #000000;
   }
 }
+/* Ajustes da versão orientativa: cartões mais compactos */
+.card-ferramenta {
+  justify-content: flex-start;
+}
+
+.card-ferramenta p {
+  margin: 0.3rem 0;
+}
+
+.mini-card p,
+.mini-card ul {
+  margin: 0.4rem 0;
+}
+
+.mini-card ul {
+  padding-left: 1.1rem;
+}
+
+.mini-card li {
+  margin-bottom: 0.3rem;
+}
+
+.cartao-secao > h3 {
+  margin: 1.25rem 0 0.6rem 0;
+  color: var(--cor-primaria);
+}
+
+body.alto-contraste .cartao-secao > h3 {
+  color: #ffff00;
+}

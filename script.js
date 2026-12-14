@@ -41,7 +41,190 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Leitura em voz alta: Pausar, Continuar e Parar sem voltar ao início
+  // Paginação da Cartilha
+  const paginas = Array.from(document.querySelectorAll('.pagina-cartilha'));
+  const totalPaginas = paginas.length;
+  let paginaAtual = 1;
+  let modoTodasPaginas = false;
+
+  const btnPagAnterior = document.getElementById('btn-pag-anterior');
+  const btnPagProxima = document.getElementById('btn-pag-proxima');
+  const textoPaginacao = document.getElementById('texto-paginacao');
+  const indicadoresPagina = document.getElementById('indicadores-pagina');
+  const btnVerTodas = document.getElementById('btn-ver-todas');
+
+  if (indicadoresPagina) {
+    paginas.forEach((_, idx) => {
+      const num = idx + 1;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = String(num);
+      b.setAttribute('aria-label', `Ir para a página ${num}`);
+      b.addEventListener('click', () => irParaPagina(num));
+      indicadoresPagina.appendChild(b);
+    });
+  }
+
+  function atualizarPaginacao() {
+    paginas.forEach((pag, idx) => {
+      const num = idx + 1;
+      pag.classList.toggle('pagina-ativa', num === paginaAtual);
+    });
+
+    if (textoPaginacao) {
+      textoPaginacao.textContent = `Página ${paginaAtual} de ${totalPaginas}`;
+    }
+
+    if (btnPagAnterior) {
+      btnPagAnterior.disabled = modoTodasPaginas || paginaAtual <= 1;
+    }
+    if (btnPagProxima) {
+      btnPagProxima.disabled = modoTodasPaginas || paginaAtual >= totalPaginas;
+    }
+
+    if (indicadoresPagina) {
+      indicadoresPagina.querySelectorAll('button').forEach((b, idx) => {
+        b.classList.toggle('ativo', !modoTodasPaginas && idx + 1 === paginaAtual);
+        b.disabled = modoTodasPaginas;
+      });
+    }
+  }
+
+  function irParaPagina(numero, rolarTopo = true) {
+    if (numero < 1 || numero > totalPaginas) return;
+    if (modoTodasPaginas) {
+      modoTodasPaginas = false;
+      document.body.classList.remove('modo-todas-paginas');
+      if (btnVerTodas) btnVerTodas.setAttribute('aria-pressed', 'false');
+    }
+    paginaAtual = numero;
+    atualizarPaginacao();
+    if (rolarTopo) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  if (btnPagAnterior) {
+    btnPagAnterior.addEventListener('click', () => irParaPagina(paginaAtual - 1));
+  }
+
+  if (btnPagProxima) {
+    btnPagProxima.addEventListener('click', () => irParaPagina(paginaAtual + 1));
+  }
+
+  if (btnVerTodas) {
+    btnVerTodas.addEventListener('click', () => {
+      modoTodasPaginas = !modoTodasPaginas;
+      document.body.classList.toggle('modo-todas-paginas', modoTodasPaginas);
+      btnVerTodas.setAttribute('aria-pressed', String(modoTodasPaginas));
+      atualizarPaginacao();
+    });
+  }
+
+  // Links do Sumário
+  document.querySelectorAll('[data-ir-pagina]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const alvo = Number(link.getAttribute('data-ir-pagina'));
+      if (alvo) irParaPagina(alvo);
+    });
+  });
+
+  // Navegação por setas do teclado (quando não estiver digitando em campo)
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || modoTodasPaginas) return;
+    if (e.key === 'ArrowRight') irParaPagina(paginaAtual + 1);
+    if (e.key === 'ArrowLeft') irParaPagina(paginaAtual - 1);
+  });
+
+  atualizarPaginacao();
+
+  // Filtro de ferramentas por categoria
+  const botoesFiltro = document.querySelectorAll('.btn-filtro');
+  const cardsFerramenta = document.querySelectorAll('.card-ferramenta');
+
+  botoesFiltro.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      botoesFiltro.forEach((b) => b.classList.remove('ativo'));
+      btn.classList.add('ativo');
+
+      const filtro = btn.getAttribute('data-filtro');
+      cardsFerramenta.forEach((card) => {
+        const cat = card.getAttribute('data-categoria');
+        if (filtro === 'todas' || cat === filtro) {
+          card.classList.remove('oculto-filtro');
+        } else {
+          card.classList.add('oculto-filtro');
+        }
+      });
+    });
+  });
+
+  // Busca rápida por palavra-chave
+  const campoBusca = document.getElementById('campo-busca');
+  const btnLimparBusca = document.getElementById('btn-limpar-busca');
+
+  function normalizar(texto) {
+    return (texto || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function aplicarBusca() {
+    const termo = normalizar(campoBusca ? campoBusca.value : '');
+
+    if (!termo) {
+      cardsFerramenta.forEach((card) => card.classList.remove('oculto-busca'));
+      paginas.forEach((pag) => pag.classList.remove('oculto-filtro'));
+      if (!modoTodasPaginas) {
+        document.body.classList.remove('modo-todas-paginas');
+      }
+      atualizarPaginacao();
+      return;
+    }
+
+    document.body.classList.add('modo-todas-paginas');
+
+    cardsFerramenta.forEach((card) => {
+      const corresponde = normalizar(card.innerText).includes(termo);
+      card.classList.toggle('oculto-busca', !corresponde);
+    });
+
+    paginas.forEach((pag) => {
+      const temCards = pag.querySelectorAll('.card-ferramenta').length > 0;
+      if (temCards) {
+        const visiveis = Array.from(pag.querySelectorAll('.card-ferramenta')).some(
+          (c) => !c.classList.contains('oculto-busca')
+        );
+        const tituloBate = normalizar(pag.querySelector('h2')?.innerText || '').includes(termo);
+        pag.classList.toggle('oculto-filtro', !visiveis && !tituloBate);
+      } else {
+        const bate = normalizar(pag.innerText).includes(termo);
+        pag.classList.toggle('oculto-filtro', !bate);
+      }
+    });
+  }
+
+  if (campoBusca) {
+    campoBusca.addEventListener('input', aplicarBusca);
+  }
+
+  if (btnLimparBusca && campoBusca) {
+    btnLimparBusca.addEventListener('click', () => {
+      campoBusca.value = '';
+      botoesFiltro.forEach((b, idx) => b.classList.toggle('ativo', idx === 0));
+      cardsFerramenta.forEach((card) => card.classList.remove('oculto-filtro', 'oculto-busca'));
+      paginas.forEach((pag) => pag.classList.remove('oculto-filtro'));
+      if (!modoTodasPaginas) {
+        document.body.classList.remove('modo-todas-paginas');
+      }
+      atualizarPaginacao();
+    });
+  }
+
+  // Leitura em voz alta: Pausar, Continuar e Parar
   const btnLerTudo = document.getElementById('btn-ler');
   const btnPararTudo = document.getElementById('btn-parar-tudo');
   const botoesSecao = document.querySelectorAll('.btn-ler-secao');
@@ -54,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btnParar: null,
     frases: [],
     indice: 0,
-    status: 'parado' // 'parado' | 'lendo' | 'pausado'
+    status: 'parado'
   };
 
   function atualizarVisualBotoes() {
@@ -67,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     botoesSecao.forEach((btn) => {
-      btn.textContent = '🔊 Ouvir seção';
+      btn.textContent = '🔊 Ouvir página';
       btn.setAttribute('aria-pressed', 'false');
     });
 
@@ -86,8 +269,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (btnPararTudo) btnPararTudo.disabled = false;
     } else if (!ehGeral) {
       estadoLeitura.origem.textContent = estadoLeitura.status === 'pausado'
-        ? '▶️ Continuar seção'
-        : '⏸️ Pausar seção';
+        ? '▶️ Continuar página'
+        : '⏸️ Pausar página';
       estadoLeitura.origem.setAttribute('aria-pressed', 'true');
       if (estadoLeitura.btnParar) estadoLeitura.btnParar.disabled = false;
     }
@@ -110,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function extrairTextoLimpo(elemento) {
     const clone = elemento.cloneNode(true);
-    clone.querySelectorAll('.acoes-secao').forEach((el) => el.remove());
+    clone.querySelectorAll('.acoes-secao, .filtros-ferramentas, .paginacao-cartilha').forEach((el) => el.remove());
     return clone.innerText.trim();
   }
 
@@ -164,13 +347,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function pausarLeitura() {
     if (estadoLeitura.status !== 'lendo') return;
-
     if ('speechSynthesis' in window) {
       try {
         window.speechSynthesis.pause();
       } catch (_) {}
     }
-
     estadoLeitura.status = 'pausado';
     atualizarVisualBotoes();
   }
@@ -187,7 +368,6 @@ document.addEventListener('DOMContentLoaded', () => {
       window.speechSynthesis.resume();
     } catch (_) {}
 
-    // Fallback: se o navegador não estiver falando após 250ms, fala a frase atual
     setTimeout(() => {
       if (idAtual !== leituraId || estadoLeitura.status !== 'lendo') return;
       if (!window.speechSynthesis.speaking) {

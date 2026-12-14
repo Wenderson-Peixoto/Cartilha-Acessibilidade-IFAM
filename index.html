@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cartilha Digital — Tecnologias de Acessibilidade no IFAM Maués (2026)</title>
+  <title>Cartilha Digital — Tecnologias de Acessibilidade para o Ensino-Aprendizagem no IFAM Campus Maués</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,149 +25,632 @@
     </div>
   </header>
 
-  <!-- Capa / Apresentação -->
-  <section class="capa">
-    <div class="container">
-      <p class="subtitulo-institucional">Projeto de Conclusão de Curso Técnico • Informática</p>
-      <h1>Tecnologias de Acessibilidade para o Ensino-Aprendizagem no IFAM-Maués</h1>
-      <p class="lead">
-        Guia digital de apoio para docentes e servidores sobre práticas inclusivas, fundamentos legais,
-        tecnologias assistivas e articulação institucional no contexto amazônico de Maués (2024–2026).
-      </p>
+  <!-- Barra de Busca Rápida e Navegação de Páginas -->
+  <section class="barra-busca" aria-label="Buscar conteúdo ou navegar pelas páginas">
+    <div class="container busca-flex">
+      <label for="campo-busca" class="rotulo-busca">🔍 Buscar:</label>
+      <input
+        type="search"
+        id="campo-busca"
+        placeholder="Ex.: NVDA, DOSVOX, KMag, VLibras, Hand Talk, Leitura Fácil, Clareza & Foco, tabela..."
+      >
+      <button type="button" id="btn-limpar-busca">Limpar</button>
+      <button type="button" id="btn-ver-todas" aria-pressed="false">📑 Ver todas as páginas</button>
     </div>
   </section>
 
-  <!-- Navegação Rápida -->
-  <nav class="menu-secoes" aria-label="Sumário da cartilha">
-    <div class="container">
-      <ul>
-        <li><a href="#introducao">1. Introdução</a></li>
-        <li><a href="#legislacao">2. Legislação e Normas</a></li>
-        <li><a href="#tecnologia">3. Importância da Tecnologia</a></li>
-        <li><a href="#capne-trabalho">4. CAPNE e Trabalho</a></li>
-        <li><a href="#checklist">5. Checklist Prático</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- Conteúdo Principal -->
+  <!-- Conteúdo Principal Paginado -->
   <main id="conteudo-principal" class="container">
 
-    <article id="introducao" class="cartao-secao secao-audivel">
-      <div class="cabecalho-secao">
-        <h2>1. Introdução e Contexto Amazônico (2024–2026)</h2>
-        <div class="acoes-secao">
-          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir seção</button>
-          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da seção" disabled>⏹️ Parar</button>
+    <!-- PÁGINA 1: CAPA -->
+    <section id="pagina-1" class="pagina-cartilha pagina-ativa" data-pagina="1" aria-label="Página 1: Capa">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 1 de 18 • Capa</div>
+      <div class="capa-cartao">
+        <div class="motivo-guarana" aria-hidden="true">
+          <svg viewBox="0 0 120 44" width="120" height="44" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 34 Q36 10 66 24 T114 14" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="32" cy="21" rx="8" ry="11" transform="rotate(-18 32 21)" fill="#9e2a2b" stroke="#fff8e7" stroke-width="1.5"/>
+            <circle cx="32" cy="21" r="3.2" fill="#fff8e7"/>
+            <ellipse cx="56" cy="23" rx="7.5" ry="10.5" transform="rotate(14 56 23)" fill="#9e2a2b" stroke="#fff8e7" stroke-width="1.5"/>
+            <circle cx="56" cy="23" r="3" fill="#fff8e7"/>
+            <path d="M74 20 C82 8, 98 10, 102 22 C90 25, 80 24, 74 20 Z" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.6)" stroke-width="1.4"/>
+          </svg>
         </div>
-      </div>
-      <p>
-        Promover a acessibilidade no processo de ensino-aprendizagem no <strong>IFAM Campus Maués</strong> exige
-        compreender as especificidades da realidade amazônica — como desafios de conectividade, disponibilidade de
-        equipamentos e diversidade de perfis dos estudantes e servidores.
-      </p>
-      <p>
-        Com base na análise qualitativa e no estudo de caso desenvolvidos no recorte de <strong>2024 a 2026</strong>,
-        esta cartilha reúne orientações práticas para apoiar docentes e técnicos-administrativos na redução de
-        barreiras pedagógicas, digitais e comunicacionais no dia a dia do campus.
-      </p>
-    </article>
+        <p class="subtitulo-institucional">Projeto de Conclusão de Curso Técnico • Informática</p>
+        <h1>Tecnologias de Acessibilidade para o Ensino-Aprendizagem no IFAM- <i>Campus</i> Maués</h1>
+        <p class="lead">
+          Cartilha prática para docentes e servidores do IFAM Campus Maués sobre como agir conforme cada
+          tipo de acessibilidade, ferramentas e formas de uso, critérios de seleção, tabela de origem,
+          diferenças entre ferramentas e referências utilizadas.
+        </p>
 
-    <article id="legislacao" class="cartao-secao secao-audivel">
-      <div class="cabecalho-secao">
-        <h2>2. Fundamentação: Legislação e Normas de Acessibilidade</h2>
-        <div class="acoes-secao">
-          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir seção</button>
-          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da seção" disabled>⏹️ Parar</button>
+        <div class="ficha-expediente" role="region" aria-label="Expediente e créditos">
+          <div class="expediente-grid">
+            <div><strong>Instituição:</strong> IFAM • Campus Maués</div>
+            <div><strong>Curso:</strong> Técnico em Informática</div>
+            <div><strong>Ano:</strong> 2026</div>
+            <div><strong>Localidade:</strong> Maués — AM</div>
+          </div>
+          <p class="nota-acessibilidade-capa">
+            <strong>Nota de acessibilidade:</strong> Conteúdo estruturado para leitura por voz, ajuste de fonte,
+            alto contraste, exportação em PDF e navegação por páginas ou visão contínua.
+          </p>
         </div>
       </div>
-      <p>
-        A garantia de condições equitativas de ensino e trabalho não é apenas uma boa prática pedagógica, mas um
-        direito respaldado por marcos legais e normas técnicas:
-      </p>
-      <ul>
-        <li>
-          <strong>Lei Brasileira de Inclusão (LBI — Lei nº 13.146/2015):</strong> assegura o direito à educação
-          inclusiva em todos os níveis, com oferta de tecnologias assistivas e adaptações razoáveis.
-        </li>
-        <li>
-          <strong>Estatuto da Criança e do Adolescente (ECA — Lei nº 8.069/1990):</strong> garante atendimento
-          educacional especializado e proteção integral aos estudantes do ensino técnico integrado.
-        </li>
-        <li>
-          <strong>Normas Técnicas de Acessibilidade (ABNT NBR 9050 e diretrizes eMAG):</strong> estabelecem padrões
-          para espaços físicos, conteúdos digitais, documentos eletrônicos e sistemas institucionais.
-        </li>
-      </ul>
-    </article>
+    </section>
 
-    <article id="tecnologia" class="cartao-secao secao-audivel">
+    <!-- PÁGINA 2: APRESENTAÇÃO -->
+    <section id="pagina-2" class="pagina-cartilha secao-audivel" data-pagina="2" aria-label="Página 2: Apresentação">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 2 de 18 • Apresentação</div>
       <div class="cabecalho-secao">
-        <h2>3. A Importância da Tecnologia para a Acessibilidade</h2>
+        <h2>Apresentação</h2>
         <div class="acoes-secao">
-          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir seção</button>
-          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da seção" disabled>⏹️ Parar</button>
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <div class="box-apresentacao">
+        <p>
+          Esta cartilha orienta docentes e servidores sobre <strong>o que fazer</strong> de acordo com cada
+          tipo de acessibilidade e apresenta <strong>ferramentas</strong> de forma prática: para que servem,
+          como utilizar, custo e adaptabilidade, onde encontrar (com links oficiais verificados quando
+          disponíveis), fonte/artigo de embasamento e justificativa considerando custo, contexto amazônico
+          (calor, infraestrutura e conectividade) e diferentes níveis de letramento digital.
+        </p>
+      </div>
+    </section>
+
+    <!-- PÁGINA 3: SUMÁRIO -->
+    <nav id="pagina-3" class="pagina-cartilha" data-pagina="3" aria-label="Página 3: Sumário">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 3 de 18 • Sumário</div>
+      <div class="cabecalho-secao">
+        <h2>Sumário</h2>
+      </div>
+      <div class="box-sumario">
+        <ol class="lista-sumario">
+          <li><a href="#pagina-1" data-ir-pagina="1"><span>Capa</span><span class="num-pag-sumario">Pág. 1</span></a></li>
+          <li><a href="#pagina-2" data-ir-pagina="2"><span>Apresentação</span><span class="num-pag-sumario">Pág. 2</span></a></li>
+          <li><a href="#pagina-3" data-ir-pagina="3"><span>Sumário</span><span class="num-pag-sumario">Pág. 3</span></a></li>
+          <li><a href="#pagina-4" data-ir-pagina="4"><span>1. Critérios de Inclusão e Exclusão</span><span class="num-pag-sumario">Pág. 4</span></a></li>
+          <li><a href="#pagina-5" data-ir-pagina="5"><span>2. Acessibilidade Visual — O que Fazer</span><span class="num-pag-sumario">Pág. 5</span></a></li>
+          <li><a href="#pagina-6" data-ir-pagina="6"><span>2.1 Ferramenta: NVDA (NonVisual Desktop Access)</span><span class="num-pag-sumario">Pág. 6</span></a></li>
+          <li><a href="#pagina-7" data-ir-pagina="7"><span>2.2 Ferramenta: DOSVOX</span><span class="num-pag-sumario">Pág. 7</span></a></li>
+          <li><a href="#pagina-8" data-ir-pagina="8"><span>2.3 Ferramenta: KMag (KMagnifier)</span><span class="num-pag-sumario">Pág. 8</span></a></li>
+          <li><a href="#pagina-9" data-ir-pagina="9"><span>3. Acessibilidade Auditiva e Libras — O que Fazer</span><span class="num-pag-sumario">Pág. 9</span></a></li>
+          <li><a href="#pagina-10" data-ir-pagina="10"><span>3.1 Ferramenta: VLibras</span><span class="num-pag-sumario">Pág. 10</span></a></li>
+          <li><a href="#pagina-11" data-ir-pagina="11"><span>3.2 Ferramenta: Hand Talk</span><span class="num-pag-sumario">Pág. 11</span></a></li>
+          <li><a href="#pagina-12" data-ir-pagina="12"><span>4. Acessibilidade Motora — O que Fazer</span><span class="num-pag-sumario">Pág. 12</span></a></li>
+          <li><a href="#pagina-13" data-ir-pagina="13"><span>4.1 Ferramenta: Teclado Adaptado (Uso com Uma Mão)</span><span class="num-pag-sumario">Pág. 13</span></a></li>
+          <li><a href="#pagina-14" data-ir-pagina="14"><span>4.2 Ferramenta: Acionador por Voz (Voice Control)</span><span class="num-pag-sumario">Pág. 14</span></a></li>
+          <li><a href="#pagina-15" data-ir-pagina="15"><span>5. Acessibilidade Cognitiva e Leitura — O que Fazer</span><span class="num-pag-sumario">Pág. 15</span></a></li>
+          <li><a href="#pagina-16" data-ir-pagina="16"><span>5.1 Ferramenta: Leitura Fácil</span><span class="num-pag-sumario">Pág. 16</span></a></li>
+          <li><a href="#pagina-17" data-ir-pagina="17"><span>5.2 Ferramenta: Clareza &amp; Foco</span><span class="num-pag-sumario">Pág. 17</span></a></li>
+          <li><a href="#pagina-18" data-ir-pagina="18"><span>6. Tabela, 7. Diferenças entre Ferramentas e 8. Referências</span><span class="num-pag-sumario">Pág. 18</span></a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- PÁGINA 4: CRITÉRIOS DE INCLUSÃO E EXCLUSÃO -->
+    <article id="pagina-4" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="4">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 4 de 18 • Critérios de Inclusão e Exclusão</div>
+      <div class="cabecalho-secao">
+        <h2>1. Critérios de Inclusão e Exclusão</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
         </div>
       </div>
       <p>
-        Quando bem aplicadas, as <strong>tecnologias assistivas e digitais</strong> ampliam a autonomia dos
-        estudantes e facilitam a mediação docente em sala de aula e nos ambientes virtuais:
+        Critérios adotados para incluir ou excluir ferramentas, recursos e equipamentos na cartilha:
       </p>
       <div class="grade-cards">
         <div class="mini-card">
-          <h3>Leitura e Áudio</h3>
-          <p>Leitores de tela (NVDA, TalkBack) e sintetizadores de voz para textos e PDFs pesquisáveis.</p>
+          <h3>Critérios de Inclusão</h3>
+          <ul>
+            <li>Possuir fonte acadêmica, técnica ou institucional identificada no levantamento.</li>
+            <li>Ter utilidade prática no ensino, laboratórios ou atendimento do IFAM.</li>
+            <li>Ser gratuita, de baixo custo ou adaptável ao ambiente local sem exigir equipamentos caros.</li>
+            <li>Atender diferentes níveis de letramento digital e considerar as condições do contexto amazônico (como calor, clima e conectividade).</li>
+          </ul>
         </div>
         <div class="mini-card">
-          <h3>Recursos Visuais</h3>
-          <p>Ampliação de tela, alto contraste, fontes sem serifa e descrição textual de imagens e gráficos.</p>
-        </div>
-        <div class="mini-card">
-          <h3>Comunicação e Libras</h3>
-          <p>Legendagem em vídeos didáticos, tradutores digitais de Libras e materiais visuais estruturados.</p>
+          <h3>Critérios de Exclusão</h3>
+          <ul>
+            <li>Ferramentas ou equipamentos sem fonte ou artigo de embasamento no levantamento.</li>
+            <li>Soluções de alto custo ou de difícil adaptação ao parque tecnológico do campus sem alternativa viável.</li>
+            <li>Recursos sem aplicação prática direta para a conduta de docentes e servidores.</li>
+            <li>Conteúdos fora do foco de guia de ação e uso de ferramentas (como descrição metodológica da escrita).</li>
+          </ul>
         </div>
       </div>
     </article>
 
-    <article id="capne-trabalho" class="cartao-secao secao-audivel">
+    <!-- PÁGINA 5: ACESSIBILIDADE VISUAL — O QUE FAZER -->
+    <article id="pagina-5" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="5">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 5 de 18 • Acessibilidade Visual — O que Fazer</div>
       <div class="cabecalho-secao">
-        <h2>4. O Papel do CAPNE e a Acessibilidade no Trabalho</h2>
+        <h2>2. Acessibilidade Visual — O que Fazer</h2>
         <div class="acoes-secao">
-          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir seção</button>
-          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da seção" disabled>⏹️ Parar</button>
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
         </div>
       </div>
       <p>
-        A efetivação da acessibilidade depende de uma rede colaborativa dentro do campus. O
-        <strong>CAPNE</strong> (Coordenação/Núcleo de Atendimento às Pessoas com Necessidades Específicas) atua como
-        ponte entre estudantes, docentes, famílias e setores administrativos na orientação de adaptações
-        curriculares e recursos de apoio.
+        <strong>O que fazer:</strong> disponibilize materiais com texto selecionável e estrutura organizada,
+        evite depender apenas de elementos visuais sem explicação, descreva imagens ou gráficos relevantes
+        e utilize recursos que facilitem leitura por voz ou ampliação na tela.
       </p>
-      <div class="destaque-info">
-        <strong>Acessibilidade no ambiente de trabalho:</strong> adaptar documentos, reuniões, sistemas internos e
-        rotinas administrativas também beneficia docentes e servidores com deficiência ou mobilidade reduzida,
-        fortalecendo uma cultura institucional inclusiva.
+      <p>
+        Nas próximas páginas, cada ferramenta de acessibilidade visual é detalhada individualmente (para que
+        serve, como utilizar, custo/adaptabilidade, link oficial, fonte e justificativa).
+      </p>
+    </article>
+
+    <!-- PÁGINA 6: FERRAMENTA 1 — NVDA -->
+    <article id="pagina-6" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="6">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 6 de 18 • Acessibilidade Visual • Ferramenta 1</div>
+      <div class="cabecalho-secao">
+        <h2>2.1 NVDA (NonVisual Desktop Access)</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <div class="grade-ferramentas">
+        <div class="card-ferramenta">
+          <span class="tag-cat">Leitor de tela (Windows)</span>
+          <h3>NVDA (NonVisual Desktop Access)</h3>
+          <p><strong>Para que serve e como utilizar:</strong> leitor de tela gratuito para Windows que converte texto em fala sintetizada. Docentes e servidores podem instalá-lo em computadores de laboratório ou atendimento para que estudantes com deficiência visual naveguem pelo sistema, leiam documentos e acessem a internet com autonomia.</p>
+          <p><strong>Custo e adaptabilidade:</strong> gratuito e de código aberto; roda bem em máquinas com configurações modestas.</p>
+          <p><strong>Origem:</strong> NV Access (Austrália).</p>
+          <p><strong>Link oficial:</strong> <a href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer">https://www.nvaccess.org/</a></p>
+          <p><strong>Fonte acadêmica:</strong> Kusumaningtyas, L. (2026). <em>Exploring Visually Impaired Students' Experiences with NVDA in Learning English</em>. Journal of English Language Teaching.</p>
+          <p class="dica-uso"><strong>Justificativa:</strong> custo zero para o IFAM e leveza para computadores mais antigos do campus; em ambientes quentes como Maués, evita exigir hardware pesado que superaqueça ou trave facilmente, apoiando usuários com diferentes níveis de letramento digital.</p>
+        </div>
       </div>
     </article>
 
-    <article id="checklist" class="cartao-secao secao-audivel">
+    <!-- PÁGINA 7: FERRAMENTA 2 — DOSVOX -->
+    <article id="pagina-7" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="7">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 7 de 18 • Acessibilidade Visual • Ferramenta 2</div>
       <div class="cabecalho-secao">
-        <h2>5. Checklist Rápido para Docentes e Servidores</h2>
+        <h2>2.2 DOSVOX</h2>
         <div class="acoes-secao">
-          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir seção</button>
-          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da seção" disabled>⏹️ Parar</button>
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
         </div>
       </div>
-      <p>Marque os itens que você já aplica ou pretende adotar nas suas atividades em 2026:</p>
-      <ul class="lista-checklist">
-        <li><label><input type="checkbox"> Utilizo fontes legíveis (sem serifa) e bom contraste em slides e documentos.</label></li>
-        <li><label><input type="checkbox"> Salvo arquivos PDF com texto selecionável (evitando apenas imagens escaneadas).</label></li>
-        <li><label><input type="checkbox"> Incluo descrições curtas em imagens, tabelas ou gráficos importantes.</label></li>
-        <li><label><input type="checkbox"> Priorizo vídeos com legendas ou disponibilizo roteiro/resumo escrito da aula.</label></li>
-        <li><label><input type="checkbox"> Articulo demandas específicas de estudantes junto ao CAPNE e à equipe pedagógica.</label></li>
-      </ul>
-      <p id="status-checklist" class="status-progresso" aria-live="polite">0 de 5 práticas marcadas.</p>
+      <div class="grade-ferramentas">
+        <div class="card-ferramenta">
+          <span class="tag-cat">Sistema / Voz em PT-BR</span>
+          <h3>DOSVOX</h3>
+          <p><strong>Para que serve e como utilizar:</strong> sistema brasileiro que permite interagir com o computador por meio de sintetizador de voz em português. Ajuda especialmente usuários com deficiência visual iniciantes, oferecendo interface adaptada e mais amigável.</p>
+          <p><strong>Custo e adaptabilidade:</strong> gratuito e de código aberto; voltado à realidade brasileira e útil como porta de entrada para novos usuários.</p>
+          <p><strong>Origem:</strong> Núcleo de Computação Eletrônica da Universidade Federal do Rio de Janeiro (UFRJ).</p>
+          <p><strong>Link oficial:</strong> <a href="http://www.intervox.nce.ufrj.br/dosvox/" target="_blank" rel="noopener noreferrer">http://www.intervox.nce.ufrj.br/dosvox/</a></p>
+          <p><strong>Fonte acadêmica:</strong> Avelar, V. H. S., &amp; Freire, E. R. C. G. (2022). <em>Uma comparação na aplicação das ferramentas DOSVOX e NVDA na leitura de formulação algébrica como forma de apoio para estudantes com deficiência visual</em>. Proceeding Series of the Brazilian Society of Computational and Applied Mathematics.</p>
+          <p class="dica-uso"><strong>Justificativa:</strong> solução nacional totalmente em português, sem custo de licença, que reduz barreiras de idioma e facilita o apoio a alunos e servidores com menor letramento digital em máquinas simples.</p>
+        </div>
+      </div>
     </article>
+
+    <!-- PÁGINA 8: FERRAMENTA 3 — KMAG -->
+    <article id="pagina-8" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="8">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 8 de 18 • Acessibilidade Visual • Ferramenta 3</div>
+      <div class="cabecalho-secao">
+        <h2>2.3 KMag (KMagnifier)</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <div class="grade-ferramentas">
+        <div class="card-ferramenta">
+          <span class="tag-cat">Ampliação de tela (Linux)</span>
+          <h3>KMag (KMagnifier)</h3>
+          <p><strong>Para que serve e como utilizar:</strong> ampliador de tela para ambientes Linux que atua como lente de aumento, ampliando partes da tela do computador para pessoas com baixa visão ou visão reduzida.</p>
+          <p><strong>Custo e adaptabilidade:</strong> gratuito e de código aberto; nativo do ambiente KDE (Linux) e instalável em outras distribuições.</p>
+          <p><strong>Origem:</strong> Projeto KDE.</p>
+          <p><strong>Link oficial:</strong> <a href="https://apps.kde.org/pt-br/kmag/" target="_blank" rel="noopener noreferrer">https://apps.kde.org/pt-br/kmag/</a></p>
+          <p><strong>Fonte técnica:</strong> Página de manual do KMag no Debian (<a href="https://manpages.debian.org/" target="_blank" rel="noopener noreferrer">manpages.debian.org</a>).</p>
+          <p class="dica-uso"><strong>Justificativa:</strong> sem custo e adequado a estações Linux em instituições federais; permite ampliar textos e detalhes visuais sem depender de softwares pagos e funciona de forma leve em equipamentos do campus.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PÁGINA 9: ACESSIBILIDADE AUDITIVA E LIBRAS — O QUE FAZER -->
+    <article id="pagina-9" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="9">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 9 de 18 • Acessibilidade Auditiva e Libras — O que Fazer</div>
+      <div class="cabecalho-secao">
+        <h2>3. Acessibilidade Auditiva e Libras — O que Fazer</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <p>
+        <strong>O que fazer:</strong> mantenha comunicação visual clara, evite falar de costas ou com o rosto
+        encoberto, apoie conteúdos digitais com tradução em Libras e recursos visuais acessíveis para
+        estudantes e usuários surdos.
+      </p>
+      <p>
+        Nas próximas páginas, cada ferramenta de acessibilidade auditiva e Libras é detalhada individualmente.
+      </p>
+    </article>
+
+    <!-- PÁGINA 10: FERRAMENTA 4 — VLIBRAS -->
+    <article id="pagina-10" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="10">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 10 de 18 • Acessibilidade Auditiva e Libras • Ferramenta 4</div>
+      <div class="cabecalho-secao">
+        <h2>3.1 VLibras</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <div class="grade-ferramentas">
+        <div class="card-ferramenta">
+          <span class="tag-cat">Libras (Governo / Web)</span>
+          <h3>VLibras</h3>
+          <p><strong>Para que serve e como utilizar:</strong> conjunto de ferramentas gratuitas para traduzir conteúdos digitais (texto, áudio, vídeo) para a Língua Brasileira de Sinais (Libras). Pode ser incorporado a sites e plataformas para tornar materiais didáticos e comunicados institucionais acessíveis a surdos.</p>
+          <p><strong>Custo e adaptabilidade:</strong> gratuito e de código aberto, mantido pelo governo federal; adaptável a ambientes virtuais de aprendizagem.</p>
+          <p><strong>Origem:</strong> Governo Federal do Brasil (Ministério da Gestão e da Inovação em Serviços Públicos).</p>
+          <p><strong>Link oficial:</strong> <a href="https://www.gov.br/governodigital/pt-br/vlibras" target="_blank" rel="noopener noreferrer">https://www.gov.br/governodigital/pt-br/vlibras</a></p>
+          <p><strong>Fonte acadêmica:</strong> <em>Tecnologias de Tradução e Letramento Digital para Surdos</em> (2025). Zenodo. DOI: 10.5281/zenodo.15022269.</p>
+          <p class="dica-uso"><strong>Justificativa:</strong> iniciativa pública gratuita e sem custo de licença, indicada para ampliar a acessibilidade comunicacional em páginas e materiais do IFAM, com uso acessível a diferentes perfis de usuários.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PÁGINA 11: FERRAMENTA 5 — HAND TALK -->
+    <article id="pagina-11" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="11">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 11 de 18 • Acessibilidade Auditiva e Libras • Ferramenta 5</div>
+      <div class="cabecalho-secao">
+        <h2>3.2 Hand Talk</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <div class="grade-ferramentas">
+        <div class="card-ferramenta">
+          <span class="tag-cat">Libras (Avatares)</span>
+          <h3>Hand Talk</h3>
+          <p><strong>Para que serve e como utilizar:</strong> aplicativo que traduz textos e áudios do português para Libras por meio de avatares digitais (Hugo e Maya). Docentes podem usá-lo para criar vídeos ou apresentações sinalizadas, e servidores podem utilizá-lo no atendimento ao público surdo.</p>
+          <p><strong>Custo e adaptabilidade:</strong> possui versão gratuita com recursos básicos e versão paga (Hand Talk Pro) com recursos avançados; interface intuitiva para diferentes níveis de letramento digital.</p>
+          <p><strong>Origem:</strong> Hand Talk (startup brasileira).</p>
+          <p><strong>Link oficial:</strong> <a href="https://www.handtalk.me/" target="_blank" rel="noopener noreferrer">https://www.handtalk.me/</a></p>
+          <p><strong>Fonte acadêmica:</strong> <em>Tecnologias de Tradução e Letramento Digital para Surdos</em> (2025). Zenodo. DOI: 10.5281/zenodo.15022269.</p>
+          <p class="dica-uso"><strong>Justificativa:</strong> alternativa nacional com versão gratuita e interface amigável, facilitando a produção de materiais sinalizados e o apoio no atendimento sem exigir conhecimento técnico avançado.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PÁGINA 12: ACESSIBILIDADE MOTORA — O QUE FAZER -->
+    <article id="pagina-12" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="12">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 12 de 18 • Acessibilidade Motora — O que Fazer</div>
+      <div class="cabecalho-secao">
+        <h2>4. Acessibilidade Motora — O que Fazer</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <p>
+        <strong>O que fazer:</strong> organize espaços, bancadas e estações para livre acesso, priorize
+        soluções em software ou recursos já disponíveis quando possível e ofereça alternativas de entrada
+        para quem tem limitações motoras nos membros superiores.
+      </p>
+      <p>
+        Nas próximas páginas, cada ferramenta ou recurso de acessibilidade motora é detalhado individualmente.
+      </p>
+    </article>
+
+    <!-- PÁGINA 13: FERRAMENTA 6 — TECLADO ADAPTADO -->
+    <article id="pagina-13" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="13">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 13 de 18 • Acessibilidade Motora • Ferramenta 6</div>
+      <div class="cabecalho-secao">
+        <h2>4.1 Teclado Adaptado (Layout para Uso com Uma Mão)</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <div class="grade-ferramentas">
+        <div class="card-ferramenta">
+          <span class="tag-cat">Entrada com uma mão</span>
+          <h3>Teclado Adaptado (Layout para Uso com Uma Mão)</h3>
+          <p><strong>Para que serve e como utilizar:</strong> layout de teclado alternativo projetado para operação com apenas uma das mãos, auxiliando pessoas com limitações motoras em membros superiores na entrada de texto com mais conforto e eficiência.</p>
+          <p><strong>Custo e adaptabilidade:</strong> pode ser aplicado via software (gratuito) ou como hardware especializado (pago); a versão em software é altamente adaptável.</p>
+          <p><strong>Origem:</strong> Pesquisadores da área de Interação Humano-Computador e Acessibilidade (estudo publicado no IEEE).</p>
+          <p><strong>Link oficial:</strong> Não confirmado na busca (para um produto comercial específico).</p>
+          <p><strong>Fonte acadêmica:</strong> <em>Proposing and Evaluating a Modified Keyboard Layout for One-Handed Users</em> (2025). IEEE.</p>
+          <p class="dica-uso"><strong>Justificativa:</strong> o uso de layouts/teclados adaptados via software evita a compra de hardware caro para o campus, sendo uma opção escalável e de baixo custo para atender diferentes estudantes.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PÁGINA 14: FERRAMENTA 7 — ACIONADOR POR VOZ -->
+    <article id="pagina-14" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="14">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 14 de 18 • Acessibilidade Motora • Ferramenta 7</div>
+      <div class="cabecalho-secao">
+        <h2>4.2 Acionador por Voz (Voice Control)</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <div class="grade-ferramentas">
+        <div class="card-ferramenta">
+          <span class="tag-cat">Controle por voz</span>
+          <h3>Acionador por Voz (Voice Control)</h3>
+          <p><strong>Para que serve e como utilizar:</strong> permite controlar o computador ou equipamentos por comandos de voz, abrindo programas, ditando textos ou navegando em interfaces para apoiar pessoas com mobilidade reduzida severa nos membros superiores.</p>
+          <p><strong>Custo e adaptabilidade:</strong> há opções gratuitas (nativas em sistemas como Windows e macOS) e pagas mais robustas; a adaptabilidade varia conforme o recurso escolhido.</p>
+          <p><strong>Origem:</strong> Diversos desenvolvedores (Microsoft, Apple e empresas de tecnologia assistiva).</p>
+          <p><strong>Link oficial:</strong> Não confirmado na busca (para uma ferramenta específica padrão no IFAM).</p>
+          <p><strong>Fonte acadêmica:</strong> <em>Voice-Controlled Robotic Arm for a Physically Challenged Person</em> (2026). IEEE.</p>
+          <p class="dica-uso"><strong>Justificativa:</strong> recursos nativos de voz já presentes nos sistemas operacionais reduzem custos para o IFAM e dispensam periféricos extras, o que também favorece o uso em ambientes quentes e com recursos limitados.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PÁGINA 15: ACESSIBILIDADE COGNITIVA E LEITURA — O QUE FAZER -->
+    <article id="pagina-15" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="15">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 15 de 18 • Acessibilidade Cognitiva e Leitura — O que Fazer</div>
+      <div class="cabecalho-secao">
+        <h2>5. Acessibilidade Cognitiva e Leitura — O que Fazer</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <p>
+        <strong>O que fazer:</strong> escreva textos com frases curtas e linguagem simples, organize etapas
+        de forma clara, use apoio visual e adote recursos de leitura cognitiva que funcionem bem mesmo
+        com conectividade limitada.
+      </p>
+      <p>
+        Nas próximas páginas, cada ferramenta de acessibilidade cognitiva e leitura é detalhada individualmente.
+      </p>
+    </article>
+
+    <!-- PÁGINA 16: FERRAMENTA 8 — LEITURA FÁCIL -->
+    <article id="pagina-16" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="16">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 16 de 18 • Acessibilidade Cognitiva e Leitura • Ferramenta 8</div>
+      <div class="cabecalho-secao">
+        <h2>5.1 Leitura Fácil (Easy-to-Read / Leitura Fácil)</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <div class="grade-ferramentas">
+        <div class="card-ferramenta">
+          <span class="tag-cat">Diretrizes de adaptação</span>
+          <h3>Leitura Fácil (Easy-to-Read / Leitura Fácil)</h3>
+          <p><strong>Para que serve e como utilizar:</strong> conjunto de diretrizes e técnicas para adaptar textos, tornando-os mais simples e compreensíveis para pessoas com deficiência intelectual, dislexia, TDAH, entre outras. Docentes podem aplicar em materiais didáticos, provas e comunicados com frases curtas, linguagem simples e apoio visual.</p>
+          <p><strong>Custo e adaptabilidade:</strong> gratuito; por ser metodologia e não software, aplica-se a materiais impressos ou digitais.</p>
+          <p><strong>Origem:</strong> Diretrizes internacionais (ex.: Inclusion Europe) e nacionais (ex.: Rede Brasileira de Estudos e Conteúdos Adaptados — REBECA).</p>
+          <p><strong>Link oficial:</strong> <a href="https://www.inclusion-europe.eu/easy-to-read/" target="_blank" rel="noopener noreferrer">https://www.inclusion-europe.eu/easy-to-read/</a></p>
+          <p><strong>Fonte acadêmica:</strong> <em>Guía para evaluar adaptaciones a Lectura Fácil: estrategias de accesibilidad cognitiva para favorecer la comprensión lectora</em> (2026). Zenodo.</p>
+          <p class="dica-uso"><strong>Justificativa:</strong> custo zero e aplicação imediata em qualquer meio (impresso ou digital), sem depender de internet ou equipamentos complexos, beneficiando diferentes níveis de letramento digital no contexto amazônico.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PÁGINA 17: FERRAMENTA 9 — CLAREZA & FOCO -->
+    <article id="pagina-17" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="17">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 17 de 18 • Acessibilidade Cognitiva e Leitura • Ferramenta 9</div>
+      <div class="cabecalho-secao">
+        <h2>5.2 Clareza &amp; Foco (Aplicação Web para Leitura Cognitiva)</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+      <div class="grade-ferramentas">
+        <div class="card-ferramenta">
+          <span class="tag-cat">Leitor cognitivo local</span>
+          <h3>Clareza &amp; Foco (Aplicação Web para Leitura Cognitiva)</h3>
+          <p><strong>Para que serve e como utilizar:</strong> aplicação web com leitor cognitivo, ergonomia visual personalizável, régua de foco, leitura em voz alta e verificação de linguagem simples, apoiando estudantes neurodivergentes na compreensão e no ritmo de leitura de textos digitais.</p>
+          <p><strong>Custo e adaptabilidade:</strong> gratuita e de código aberto; roda 100% no navegador, sem custo operacional, sem instalação obrigatória e sem depender de conexão constante com servidores externos.</p>
+          <p><strong>Origem:</strong> Pesquisador independente (Ferreira, A. A.).</p>
+          <p><strong>Link oficial:</strong> <a href="https://clarityfocus.olacdev.com" target="_blank" rel="noopener noreferrer">https://clarityfocus.olacdev.com</a></p>
+          <p><strong>Fonte acadêmica:</strong> Ferreira, A. A. (2026). <em>Clareza &amp; Foco: Uma Aplicação Web 100% Local para Leitura Cognitiva Acessível, Verificação Determinística de Linguagem Simples e Decomposição de Tarefas</em>. Zenodo. DOI: 10.5281/zenodo.24311834.</p>
+          <p class="dica-uso"><strong>Justificativa:</strong> por executar localmente no navegador, é leve e adaptada ao contexto amazônico com conectividade instável, sem exigir instalação pesada e com uso acessível a diferentes níveis de letramento digital.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PÁGINA 18 (ÚLTIMA): TABELA, DIFERENÇAS ENTRE FERRAMENTAS E REFERÊNCIAS UTILIZADAS -->
+    <article id="pagina-18" class="pagina-cartilha cartao-secao secao-audivel item-buscavel" data-pagina="18">
+      <div class="ornamento-cabecalho" aria-hidden="true"></div>
+      <div class="etiqueta-pagina">Página 18 de 18 • Tabela, Diferenças e Referências</div>
+      <div class="cabecalho-secao">
+        <h2>6. Tabela de Origem, Diferenças entre Ferramentas e Referências Utilizadas</h2>
+        <div class="acoes-secao">
+          <button type="button" class="btn-ler-secao" aria-pressed="false">🔊 Ouvir página</button>
+          <button type="button" class="btn-parar-secao" aria-label="Parar leitura da página" disabled>⏹️ Parar</button>
+        </div>
+      </div>
+
+      <p>
+        Síntese identificando a origem de cada ferramenta/equipamento, forma de uso, justificativa no
+        contexto do campus e fonte de embasamento para antecipar perguntas da banca:
+      </p>
+      <div style="overflow-x:auto;">
+        <table class="tabela-acessibilidade">
+          <thead>
+            <tr>
+              <th>Acessibilidade</th>
+              <th>Ferramenta / Recurso</th>
+              <th>Origem</th>
+              <th>Para que Serve / Como Usar e Custo</th>
+              <th>Justificativa (Custo, Contexto Amazônico e Letramento)</th>
+              <th>Fonte / Artigo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Visual</td>
+              <td>NVDA</td>
+              <td>NV Access (Austrália)</td>
+              <td>Leitor de tela para Windows via fala sintetizada; gratuito/aberto e leve.</td>
+              <td>Custo zero e leve para máquinas antigas, sem exigir hardware pesado em ambientes quentes; apoia diferentes níveis de letramento.</td>
+              <td>Kusumaningtyas, L. (2026). <em>Journal of English Language Teaching</em>.</td>
+            </tr>
+            <tr>
+              <td>Visual</td>
+              <td>DOSVOX</td>
+              <td>NCE / UFRJ (Brasil)</td>
+              <td>Sistema com voz em português e interface amigável para iniciantes; gratuito/aberto.</td>
+              <td>Nacional e em português; facilita o primeiro contato de usuários com menor letramento digital em equipamentos simples.</td>
+              <td>Avelar &amp; Freire (2022). <em>Proceeding Series of SBMAC</em>.</td>
+            </tr>
+            <tr>
+              <td>Visual</td>
+              <td>KMag (KMagnifier)</td>
+              <td>Projeto KDE</td>
+              <td>Ampliador de tela tipo lente de aumento para Linux; gratuito/aberto e nativo do KDE.</td>
+              <td>Sem custo para estações Linux institucionais e leve para o parque tecnológico local.</td>
+              <td>Debian Manpages (KMag).</td>
+            </tr>
+            <tr>
+              <td>Auditiva e Libras</td>
+              <td>VLibras</td>
+              <td>Governo Federal / MGI (Brasil)</td>
+              <td>Traduz texto, áudio e vídeo para Libras em sites/plataformas; gratuito/aberto.</td>
+              <td>Solução governamental sem licença para materiais e páginas do IFAM; uso acessível a diferentes perfis.</td>
+              <td><em>Tecnologias de Tradução e Letramento Digital para Surdos</em> (2025). Zenodo.</td>
+            </tr>
+            <tr>
+              <td>Auditiva e Libras</td>
+              <td>Hand Talk</td>
+              <td>Hand Talk (startup brasileira)</td>
+              <td>Traduz português para Libras com avatares (Hugo e Maya); gratuito (básico) / pago (Pro).</td>
+              <td>Interface intuitiva e versão gratuita para criar conteúdos e apoiar atendimento sem exigir alta complexidade técnica.</td>
+              <td><em>Tecnologias de Tradução e Letramento Digital para Surdos</em> (2025). Zenodo.</td>
+            </tr>
+            <tr>
+              <td>Motora</td>
+              <td>Teclado Adaptado (Uma Mão)</td>
+              <td>Pesquisadores em IHC / Acessibilidade (IEEE)</td>
+              <td>Layout para uso com uma mão; via software (gratuito) ou hardware especializado (pago).</td>
+              <td>Software adaptável evita gasto elevado com hardware específico e atende diferentes limitações motoras.</td>
+              <td><em>Proposing and Evaluating a Modified Keyboard Layout for One-Handed Users</em> (2025). IEEE.</td>
+            </tr>
+            <tr>
+              <td>Motora</td>
+              <td>Acionador por Voz (Voice Control)</td>
+              <td>Microsoft, Apple e empresas de tecnologia assistiva</td>
+              <td>Controle e ditado por voz; nativo/gratuito nos sistemas ou pago em versões avançadas.</td>
+              <td>Aproveita recursos já presentes no sistema sem custo adicional nem necessidade de equipamentos extras.</td>
+              <td><em>Voice-Controlled Robotic Arm for a Physically Challenged Person</em> (2026). IEEE.</td>
+            </tr>
+            <tr>
+              <td>Cognitiva e Leitura</td>
+              <td>Leitura Fácil</td>
+              <td>Inclusion Europe / REBECA</td>
+              <td>Diretrizes de texto simples, frases curtas e apoio visual; gratuito (metodologia).</td>
+              <td>Custo zero e aplicável com ou sem internet/equipamentos, atendendo diversos níveis de letramento digital.</td>
+              <td><em>Guía para evaluar adaptaciones a Lectura Fácil</em> (2026). Zenodo.</td>
+            </tr>
+            <tr>
+              <td>Cognitiva e Leitura</td>
+              <td>Clareza &amp; Foco</td>
+              <td>Ferreira, A. A. (pesquisador independente)</td>
+              <td>Web app com leitor cognitivo, régua de foco, voz e linguagem simples; gratuito/aberto e local.</td>
+              <td>Funciona no navegador localmente sem depender de conexão constante, adequado à realidade amazônica e a diferentes níveis de letramento.</td>
+              <td>Ferreira, A. A. (2026). Zenodo. DOI: 10.5281/zenodo.24311834.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>7. Diferenças entre as Ferramentas</h3>
+      <div style="overflow-x:auto;">
+        <table class="tabela-acessibilidade">
+          <thead>
+            <tr>
+              <th>Conjunto Comparado</th>
+              <th>Finalidade Principal</th>
+              <th>Forma de Uso</th>
+              <th>Custo / Adaptabilidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NVDA / DOSVOX</td>
+              <td>Leitura de tela para deficiência visual</td>
+              <td>Software instalável em desktop</td>
+              <td>Gratuito e de código aberto. NVDA é mais robusto; DOSVOX é mais simples e em português.</td>
+            </tr>
+            <tr>
+              <td>KMag</td>
+              <td>Ampliação de tela para baixa visão</td>
+              <td>Software nativo para Linux</td>
+              <td>Gratuito e de código aberto; específico para ambiente Linux.</td>
+            </tr>
+            <tr>
+              <td>VLibras / Hand Talk</td>
+              <td>Tradução de conteúdo para Libras</td>
+              <td>Plugin/ferramenta web ou aplicativo móvel</td>
+              <td>VLibras é gratuito e governamental (foco institucional); Hand Talk tem versão gratuita e paga (foco em criação de conteúdo).</td>
+            </tr>
+            <tr>
+              <td>Teclado Adaptado / Acionador por Voz</td>
+              <td>Entrada de dados para limitações motoras</td>
+              <td>Software (layout/voz) ou hardware</td>
+              <td>Soluções em software (gratuitas) são mais viáveis para o campus do que hardware especializado (pago).</td>
+            </tr>
+            <tr>
+              <td>Leitura Fácil / Clareza &amp; Foco</td>
+              <td>Compreensão de texto para dificuldades cognitivas</td>
+              <td>Diretrizes de adaptação textual ou aplicação web</td>
+              <td>Leitura Fácil é técnica gratuita e universal; Clareza &amp; Foco é aplicação gratuita e local (no navegador).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>8. Referências Utilizadas</h3>
+      <ol>
+        <li>Avelar, V. H. S., &amp; Freire, E. R. C. G. (2022). <em>Uma comparação na aplicação das ferramentas DOSVOX e NVDA na leitura de formulação algébrica como forma de apoio para estudantes com deficiência visual</em>. Proceeding Series of the Brazilian Society of Computational and Applied Mathematics.</li>
+        <li>Kusumaningtyas, L. (2026). <em>Exploring Visually Impaired Students' Experiences with NVDA in Learning English</em>. Journal of English Language Teaching.</li>
+        <li>Ferreira, A. A. (2026). <em>Clareza &amp; Foco: Uma Aplicação Web 100% Local para Leitura Cognitiva Acessível, Verificação Determinística de Linguagem Simples e Decomposição de Tarefas</em>. Zenodo. DOI: 10.5281/zenodo.24311834.</li>
+        <li><em>Tecnologias de Tradução e Letramento Digital para Surdos</em>. (2025). Zenodo. DOI: 10.5281/zenodo.15022269.</li>
+        <li><em>Proposing and Evaluating a Modified Keyboard Layout for One-Handed Users</em>. (2025). IEEE.</li>
+        <li><em>Voice-Controlled Robotic Arm for a Physically Challenged Person</em>. (2026). IEEE.</li>
+        <li><em>Guía para evaluar adaptaciones a Lectura Fácil: estrategias de accesibilidad cognitiva para favorecer la comprensión lectora</em>. (2026). Zenodo.</li>
+        <li><em>Manual do KMag (KMagnifier)</em>. Debian Manpages. https://manpages.debian.org/</li>
+        <li><em>Minuta do PDI 2025-2029 do IFAM</em>. (Documento institucional que trata de políticas de inclusão e acessibilidade).</li>
+      </ol>
+    </article>
+
+    <!-- Controles de Paginação -->
+    <nav class="paginacao-cartilha" aria-label="Navegação entre páginas da cartilha">
+      <button type="button" id="btn-pag-anterior" disabled>⬅️ Página anterior</button>
+      <div class="indicadores-pagina" id="indicadores-pagina" role="group" aria-label="Escolher página"></div>
+      <span id="texto-paginacao" class="texto-paginacao" aria-live="polite">Página 1 de 18</span>
+      <button type="button" id="btn-pag-proxima">Próxima página ➡️</button>
+    </nav>
 
   </main>
 
